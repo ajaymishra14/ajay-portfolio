@@ -1,188 +1,160 @@
-const projects = [
-  {
-    number: "01",
-    title: "Vishwakarma AI",
-    status: "Building",
-    description:
-      "A sovereign, ground-up AI foundation-model platform engineered from mathematical first principles. The project focuses on owning the full intelligence stack rather than depending on black-box hosted models.",
-    details:
-      "Includes tensor-level implementations of RMSNorm, RoPE, grouped-query causal attention and SwiGLU; an in-house byte-fallback BPE tokenizer; custom optimization; KV-cache inference; SFT and DPO; safety guardrails; deterministic BM25 RAG; persistent memory; sandboxed tools; ReAct agents; and a local FastAPI serving layer with SSE streaming.",
-    technologies: ["Python", "PyTorch", "FastAPI", "AI/ML", "RAG", "Agents"],
-    links: [
-      { label: "Live Demo", href: "https://vishwakarma-ai-frontend.onrender.com" },
-      { label: "GitHub", href: "https://github.com/ajaymishra14/vishwakarma_ai" },
-      { label: "Frontend", href: "https://github.com/ajaymishra14/vishwakarma-ai-frontend" },
-    ],
-  },
-  {
-    number: "02",
-    title: "Landslide Early Warning System",
-    status: "Completed",
-    description:
-      "A real-world early-warning platform designed to process environmental and location-related information to assess landslide risk, visualize risk levels, and support automated alerts for potentially affected areas.",
-    details:
-      "Built as an end-to-end risk-monitoring application with a comprehensive dashboard, automated warning workflow, cloud deployment, and a modern web interface for communicating environmental risk.",
-    technologies: ["Python", "FastAPI", "React", "JavaScript", "Tailwind CSS", "PostgreSQL", "Cloud"],
-    links: [
-      { label: "Live Demo", href: "https://landslide-early-warning-system.onrender.com" },
-      { label: "Code", href: "https://github.com/ajaymishra14/landslide-early-warning-system" },
-    ],
-  },
-  {
-    number: "03",
-    title: "Proposify AI",
-    status: "Founder / Building",
-    description:
-      "An AI-powered proposal workflow designed to turn client briefs into structured project knowledge and polished proposals with less manual work.",
-    details:
-      "The product workflow brings together client brief intake, AI extraction, unknowns and clarification, project management, authentication, proposal generation, sharing, and client response workflows.",
-    technologies: ["Next.js", "TypeScript", "React", "Prisma", "SQLite", "AI", "Automation"],
-    links: [
-      { label: "GitHub", href: "https://github.com/ajaymishra14/proposify-ai" },
-    ],
-  },
-];
-
-const capabilities = [
-  ["01", "AI & Machine Learning", "Foundation models, inference, RAG, agents, safety, model tooling."],
-  ["02", "Full-Stack Engineering", "Modern web products, APIs, databases, authentication and deployment."],
-  ["03", "Automation", "Turning repetitive workflows into reliable software systems."],
-  ["04", "Real-World Systems", "Building technology around environmental, operational and business problems."],
-];
+import Link from "next/link";
+import ProjectBrowser from "./components/project-browser";
+import ThemeToggle from "./components/theme-toggle";
+import { projects } from "./data/projects";
 
 export default function Home() {
-  return (
-    <main>
-      <nav className="nav shell">
-        <a className="brand" href="#top">AM<span>.</span></a>
-        <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <a className="nav-cta" href="https://github.com/ajaymishra14">GitHub ↗</a>
-      </nav>
+  const featured = projects.filter((project) => project.featured).slice(0, 4);
 
-      <section className="hero shell" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">FOUNDER · BUILDER · AI / SOFTWARE</p>
-          <h1>Building useful technology from the ground up.</h1>
-          <p className="hero-text">
-            I&apos;m <strong>Ajay Mishra</strong>, Founder of <strong>Proposify AI</strong>.
-            I build AI systems, full-stack products, automation and real-world software
-            that turn complex problems into practical tools.
+  return (
+    <main id="top">
+      <header className="site-header">
+        <nav className="nav shell" aria-label="Main navigation">
+          <Link className="brand" href="/" aria-label="Ajay Mishra home">AM<span>®</span></Link>
+          <div className="nav-links">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#approach">Approach</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div className="nav-actions">
+            <ThemeToggle />
+            <a className="nav-cta" href="https://github.com/ajaymishra14" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+          </div>
+        </nav>
+      </header>
+
+      <section className="hero shell">
+        <div className="hero-main">
+          <p className="eyebrow"><span className="eyebrow-dot" /> INDEPENDENT SOFTWARE BUILDER <span className="eyebrow-divider">/</span> COMPUTER SCIENCE</p>
+          <h1>Engineering ideas into <em>useful software.</em></h1>
+          <p className="hero-intro">
+            I&apos;m <strong>Ajay Mishra</strong> — a Computer Science Engineering student building across AI, full-stack products, developer tools and applied technology.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href="#work">Explore my work</a>
-            <a className="button secondary" href="mailto:hello@ajaymishra.com">Let&apos;s connect</a>
+            <a className="button button-dark" href="#work">Explore selected work <span>↘</span></a>
+            <a className="text-link" href="https://www.linkedin.com/in/ajaymishra14/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+          </div>
+          <div className="hero-meta">
+            <span>BASED IN INDIA</span>
+            <span>AI / SOFTWARE / PRODUCT</span>
+            <span>BUILDING IN PUBLIC</span>
           </div>
         </div>
-        <div className="hero-card">
-          <div className="orb"><span>AI</span></div>
-          <p className="card-label">CURRENT FOCUS</p>
-          <h2>Owning the full stack of intelligence.</h2>
-          <p>Models → APIs → products → automation → deployment.</p>
-        </div>
+        <aside className="hero-aside" aria-label="Current focus">
+          <div className="hero-graphic">
+            <div className="graphic-ring ring-one" />
+            <div className="graphic-ring ring-two" />
+            <div className="graphic-core">AM<span>.</span></div>
+            <span className="graphic-coordinate coordinate-one">26°N</span>
+            <span className="graphic-coordinate coordinate-two">80°E</span>
+            <span className="graphic-cross cross-one">+</span>
+            <span className="graphic-cross cross-two">+</span>
+          </div>
+          <div className="focus-note">
+            <span className="mini-label">CURRENT INTERESTS</span>
+            <p>AI systems, software architecture, programming languages and products with real-world utility.</p>
+          </div>
+        </aside>
       </section>
 
-      <section className="marquee">
-        <div className="shell marquee-inner">
-          <span>AI SYSTEMS</span><i>✦</i><span>FULL-STACK PRODUCTS</span><i>✦</i>
-          <span>AUTOMATION</span><i>✦</i><span>SOFTWARE ENGINEERING</span><i>✦</i>
-          <span>REAL-WORLD IMPACT</span>
+      <div className="ticker" aria-label="Areas of interest">
+        <div className="ticker-track">
+          <span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>FULL-STACK ENGINEERING</span><b>✳</b><span>PROGRAMMING LANGUAGES</span><b>✳</b><span>APPLIED SYSTEMS</span><b>✳</b><span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>FULL-STACK ENGINEERING</span>
         </div>
-      </section>
+      </div>
 
-      <section className="section shell" id="work">
-        <div className="section-head">
+      <section className="section shell featured-section" id="work">
+        <div className="section-heading">
           <div>
-            <p className="eyebrow">SELECTED WORK</p>
-            <h2>Projects built to solve real problems.</h2>
+            <p className="eyebrow">01 / SELECTED WORK</p>
+            <h2>Ideas, explored<br />through <em>engineering.</em></h2>
           </div>
-          <p className="section-note">A mix of product engineering, AI infrastructure and applied systems.</p>
+          <p className="section-aside">A selection of software products, AI experiments and systems I&apos;m building. Open any project to explore its scope, technology and available links.</p>
         </div>
-
-        <div className="projects">
-          {projects.map((project) => (
-            <article className="project" key={project.title}>
-              <div className="project-top">
-                <span className="project-number">{project.number}</span>
-                <span className="status">{project.status}</span>
+        <div className="featured-grid">
+          {featured.map((project) => (
+            <Link className="featured-card" href={"/projects/" + project.slug} key={project.slug}>
+              <div className="featured-card-top">
+                <span>{project.number} / FEATURED</span>
+                <span>{project.status}</span>
               </div>
-              <h3>{project.title}</h3>
-              <p className="project-description">{project.description}</p>
-              <p className="project-details">{project.details}</p>
-              <div className="tags">
-                {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+              <div className="featured-visual" aria-hidden="true">
+                <span className="featured-visual-number">{project.number}</span>
+                <span className="featured-visual-rule" />
+                <span className="featured-visual-type">{project.category}</span>
               </div>
-              <div className="project-links">
-                {project.links.map((link) => (
-                  <a href={link.href} target="_blank" rel="noreferrer" key={link.label}>{link.label} ↗</a>
-                ))}
+              <div className="featured-card-copy">
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
               </div>
-            </article>
+              <div className="featured-card-bottom"><span>View case study</span><span>↗</span></div>
+            </Link>
           ))}
         </div>
+        <div className="all-work-link"><Link href="#all-projects">Browse all {projects.length} projects <span>↘</span></Link></div>
       </section>
 
-      <section className="about section shell" id="about">
-        <div>
-          <p className="eyebrow">ABOUT</p>
-          <h2>Founder mindset. Engineer discipline.</h2>
-        </div>
-        <div className="about-copy">
-          <p>
-            My work sits at the intersection of <strong>AI, software engineering and automation</strong>.
-            I like understanding systems deeply, finding bugs across the stack, and building products
-            rather than stopping at prototypes.
-          </p>
-          <p>
-            As Founder of <strong>Proposify AI</strong>, I&apos;m building software around a simple idea:
-            AI should remove complexity from real workflows while the underlying technology remains
-            understandable, testable and under control.
-          </p>
-          <p>
-            My projects range from sovereign AI infrastructure with Vishwakarma AI to environmental
-            risk monitoring with the Landslide Early Warning System. Each project is an opportunity
-            to learn, engineer and ship.
-          </p>
+      <section className="about-band" id="about">
+        <div className="shell about-layout">
+          <div>
+            <p className="eyebrow">02 / A LITTLE ABOUT ME</p>
+            <h2>Curiosity is the<br />starting point.<br /><em>Building is the work.</em></h2>
+          </div>
+          <div className="about-body">
+            <p className="about-lead">I enjoy understanding how things work — from the logic inside a compiler to the architecture behind a realtime application or an AI system.</p>
+            <p>My work moves between product ideas and hands-on engineering. I explore the full journey: framing a problem, designing a system, implementing features, testing assumptions and improving the result.</p>
+            <p>I&apos;m currently pursuing Computer Science Engineering and developing an independent body of work across software, AI and emerging technology.</p>
+            <a className="text-link light-link" href="https://github.com/ajaymishra14" target="_blank" rel="noopener noreferrer">Explore my GitHub profile ↗</a>
+          </div>
         </div>
       </section>
 
-      <section className="section capabilities" id="capabilities">
+      <section className="section shell approach-section" id="approach">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">03 / HOW I THINK</p>
+            <h2>From first principles<br />to <em>working products.</em></h2>
+          </div>
+          <p className="section-aside">I value clarity, useful outcomes and a strong understanding of the systems behind the interface.</p>
+        </div>
+        <div className="approach-grid">
+          <article><span>01</span><h3>Understand</h3><p>Start with the problem, constraints and people who will use the product.</p></article>
+          <article><span>02</span><h3>Architect</h3><p>Choose a clear structure and tools that fit the real requirements.</p></article>
+          <article><span>03</span><h3>Build</h3><p>Implement in small, testable steps with attention to detail.</p></article>
+          <article><span>04</span><h3>Improve</h3><p>Measure what works, fix what does not and keep learning.</p></article>
+        </div>
+      </section>
+
+      <section className="projects-directory" id="all-projects">
         <div className="shell">
-          <div className="section-head">
+          <div className="section-heading directory-heading">
             <div>
-              <p className="eyebrow">CAPABILITIES</p>
-              <h2>What I build.</h2>
+              <p className="eyebrow">04 / PROJECT DIRECTORY</p>
+              <h2>The wider <em>body of work.</em></h2>
             </div>
+            <p className="section-aside">Search, filter and open every project. Live demos and repositories appear only where a link is available.</p>
           </div>
-          <div className="capability-grid">
-            {capabilities.map(([number, title, description]) => (
-              <div className="capability" key={title}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            ))}
-          </div>
+          <ProjectBrowser />
         </div>
       </section>
 
-      <section className="cta shell" id="contact">
-        <p className="eyebrow">START A CONVERSATION</p>
-        <h2>Have a problem worth building around?</h2>
-        <p>Whether it&apos;s an AI system, a product, automation or a difficult engineering problem, let&apos;s build it.</p>
-        <div className="hero-actions">
-          <a className="button primary" href="mailto:hello@ajaymishra.com">Get in touch ↗</a>
-          <a className="button secondary" href="https://github.com/ajaymishra14" target="_blank" rel="noreferrer">View GitHub ↗</a>
+      <section className="contact-section" id="contact">
+        <div className="shell contact-inner">
+          <p className="eyebrow">05 / CONTACT</p>
+          <h2>Have an interesting<br />problem to <em>solve?</em></h2>
+          <p>I&apos;m open to thoughtful conversations about software, AI, collaboration, internships and freelance web projects.</p>
+          <div className="contact-actions">
+            <a className="button button-light" href="https://www.linkedin.com/in/ajaymishra14/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+            <a className="contact-github" href="https://github.com/ajaymishra14" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
       </section>
 
       <footer className="footer shell">
+        <Link className="footer-brand" href="/">AM<span>®</span></Link>
         <span>© {new Date().getFullYear()} Ajay Mishra</span>
-        <span>Founder — Proposify AI</span>
+        <span>Designed with intent. Built with curiosity.</span>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>
